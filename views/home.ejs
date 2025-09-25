@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com/browser?plugins=container"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+  </head>
+
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Your Files</h1>
+            <button onclick="showPopUp()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded flex items-center gap-2">
+                <i class="ri-upload-cloud-2-line"></i>
+                <span>Upload File</span>
+            </button>
+        </div>
+
+        <!-- --- NEW FILE LIST SECTION --- -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
+            <ul class="space-y-3">
+                <% if (files && files.length > 0) { %>
+                    <% files.forEach(function(file) { %>
+                        <li class="p-3 bg-gray-50 dark:bg-gray-700 rounded-md flex items-center justify-between transition hover:bg-gray-100 dark:hover:bg-gray-600">
+                            <a href="<%= file.fileUrl %>" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-blue-600 dark:text-blue-400 hover:underline">
+                                <i class="ri-file-3-line text-xl"></i>
+                                <span class="font-medium"><%= file.fileName %></span>
+                            </a>
+                            <!-- Optional: Add a download or delete button here later -->
+                        </li>
+                    <% }); %>
+                <% } else { %>
+                    <li class="text-center text-gray-500 dark:text-gray-400 p-8">
+                        <p>You haven't uploaded any files yet.</p>
+                        <p class="text-sm">Click "Upload File" to get started!</p>
+                    </li>
+                <% } %>
+            </ul>
+        </div>
+        <!-- --- END FILE LIST SECTION --- -->
+
+
+        <!-- --- UPLOAD POP-UP MODAL (No change in functionality) --- -->
+        <div class="pop hidden backdrop-blur fixed top-0 left-0 w-screen h-screen flex items-center justify-center z-50">
+            
+            <form action="/upload-file"
+                method="post"
+                enctype="multipart/form-data"
+                class="relative bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl flex flex-col items-center gap-4 w-full max-w-lg">
+
+                <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-white">Upload a New File</h2>
+
+                <div class="flex items-center justify-center w-full">
+                    <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                            <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Any file type is supported</p>
+                        </div>
+                        <input id="dropzone-file" type="file" class="hidden" name="file" required />
+                    </label>
+                </div> 
+                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg " >
+                    Upload
+                </button>
+                <button type="button" onClick="hidePopUp()"
+                    class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-3xl font-bold"
+                >
+                    <i class="ri-close-line"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script>
+        function showPopUp(){
+            document.querySelector('.pop').style.display = 'flex';
+        }
+
+        function hidePopUp(){
+            document.querySelector('.pop').style.display = 'none';
+        }
+    </script>
+  </body>
+</html>
+
